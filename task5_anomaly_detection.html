@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anomaly Detection in Sales Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            text-align: center;
+            color: #555;
+            margin-top: -10px;
+        }
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            text-align: center;
+        }
+        canvas {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        .alert {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚨 Anomaly Detection in Sales Data</h1>
+<h2>Subashree Solutions Pvt. Ltd.</h2>
+
+<div class="summary">
+    <p>This analysis identifies <b>unusual spikes or drops</b> in monthly sales data.</p>
+    <p class="alert">Anomalies detected in March and August</p>
+</div>
+
+<canvas id="anomalyChart"></canvas>
+
+<script>
+    const months = [
+        'Jan','Feb','Mar','Apr','May','Jun',
+        'Jul','Aug','Sep','Oct','Nov','Dec'
+    ];
+
+    const sales = [
+        150000, 155000, 300000, 160000, 165000, 170000,
+        175000, 90000, 180000, 185000, 190000, 195000
+    ];
+
+    // Thresholds
+    const normalLimit = 200000;
+
+    const colors = sales.map(value =>
+        value > normalLimit || value < 120000 ? 'red' : 'blue'
+    );
+
+    const ctx = document.getElementById('anomalyChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Monthly Sales (₹)',
+                data: sales,
+                backgroundColor: colors
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
